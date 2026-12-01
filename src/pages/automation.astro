@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="AI workflow engineering | Dokimazo Technologies"
+  description="Hands-on AI and workflow automation for client-service teams."
+  canonicalPath="/automation/"
+>
+<main>
+<header><a href="/">Dokimazo Technologies</a></header>
+<div class="layout">
+<section aria-labelledby="headline">
+<p class="eyebrow">Hands-on AI and automation for small teams</p>
+<h1 id="headline">What work keeps piling up?</h1>
+<p>I build and maintain workflows for teams that spend too much time on client handoffs, document review, or repetitive internal work. When a decision needs human judgment, I build in a review step.</p>
+<p>Start with one workflow. I scope builds individually, with ongoing support around US$1,000/month where there’s recurring work to own.</p>
+<div class="proof">
+<h2>Selected work</h2>
+<p>As co-founder and CTO at KO Content Studios, I helped build KO OS, an AI content platform that validates model responses before they reach the application.</p>
+<a href="https://app.kocontentstudios.com/">Explore KO OS</a>
+</div></section>
+<form action="/api/contact" method="post">
+<input type="hidden" name="intent" value="automation">
+<div hidden><label>Leave this empty<input name="_hp" autocomplete="off"></label></div>
+<h2>Tell me what you want to improve</h2>
+<p class="muted">I’ll use your answers to follow up about this work. Please leave out confidential client information.</p>
+
+<div class="row"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label><label>Work email<input name="email" type="email" autocomplete="email" maxlength="160" required></label></div>
+<label>Company or team<input name="company" autocomplete="organization" maxlength="120" required></label>
+<label>What kind of work is it?
+<select name="work" required><option value="">Choose one</option><option>Client onboarding and handoffs</option><option>Documents and internal workflows</option><option>Client reporting</option><option>Existing AI system</option><option>Something else</option></select></label>
+<label>What happens today, and how often?
+<textarea name="message" rows="3" minlength="10" maxlength="450" required placeholder="For example, every week we turn call notes into briefs and tasks by hand."></textarea></label>
+<div class="row">
+<label>What help do you need?
+<select name="engagement" required><option value="">Choose one</option><option value="ongoing">Ongoing engineering</option><option value="project">One scoped build</option><option value="exploring">Still exploring</option></select></label>
+<label>When would you start?
+<select name="timing" required><option value="">Choose one</option><option value="soon">Within 30 days</option><option value="later">In 1–3 months</option><option value="research">No date yet</option></select></label>
+</div>
+<label>Budget for this work in USD
+<select name="budget" required><option value="">Choose one</option><option value="monthly">$1,000+/month for ongoing support</option><option value="fixed">$1,000+ for a one-time project</option><option value="below">Below $1,000</option><option value="unknown">Still deciding</option></select></label>
+<button type="submit">Send inquiry</button>
+</form>
+</div></main>
+</BaseLayout>
+
+<style>
+main{color-scheme:dark;--ink:#091323;--paper:#f8f6ef;--accent:#dcfb51;--muted:#b8c4d6;--line:#40516a}
+*{box-sizing:border-box}main{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:72rem;margin:auto;padding:clamp(1.25rem,5vw,4rem)}header a{color:var(--paper);font-weight:700;text-decoration:none}header{border-bottom:1px solid var(--line);padding-bottom:1rem}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start;margin-top:2.5rem}
+h1{font-size:clamp(2.9rem,6vw,5rem);letter-spacing:-.065em;line-height:.99;margin:.45em 0}.eyebrow,a{color:var(--accent)}.eyebrow{font-weight:700}.muted{color:var(--muted)}.proof{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}
+form{background:#111f32;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3vw,2rem)}h2{line-height:1.15;margin-top:0}
+label{display:block;font-weight:600;margin-top:1rem}input,select,textarea,button{font:inherit;border-radius:.35rem;width:100%;padding:.65rem .75rem}input,select,textarea{border:1px solid var(--line);background:var(--ink);color:var(--paper);margin-top:.25rem}textarea{resize:vertical}button{margin-top:1rem;border:0;background:var(--accent);color:var(--ink);font-weight:750;cursor:pointer}.row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.row>*{min-width:0}
+@media(max-width:48rem){.layout{grid-template-columns:1fr}}
+</style>

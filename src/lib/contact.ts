@@ -3,7 +3,8 @@ export interface ContactSubmission {
   email: string;
   company: string;
   message: string;
-  intent: 'hiring' | 'project';
+  intent: 'hiring' | 'project' | 'automation';
+  category?: string;
 }
 
 export type ParseResult = { ok: true; value: ContactSubmission } | { ok: false; error: string };
@@ -34,9 +35,68 @@ export function parseContactSubmission(form: Record<string, unknown>): ParseResu
   if (message.length > MAX_MESSAGE) {
     return { ok: false, error: 'Message is too long.' };
   }
-  if (intent !== 'hiring' && intent !== 'project') {
+  if (intent !== 'hiring' && intent !== 'project' && intent !== 'automation') {
     return { ok: false, error: 'Unknown intent.' };
   }
 
+  if (intent === 'automation') {
+    const engagement = text(form.engagement);
+    const timing = text(form.timing);
+    const budget = text(form.budget);
+    const work = text(form.work);
+    if (!automationOptions.work.includes(work) ||
+        !Object.hasOwn(automationOptions.engagement, engagement) ||
+        !Object.hasOwn(automationOptions.timing, timing) ||
+        !Object.hasOwn(automationOptions.budget, budget)) {
+      return { ok: false, error: 'Please select a valid option for each inquiry question.' };
+    }
+    const category = automationCategory(budget, engagement, timing);
+    const details = [
+      `Work: ${work}`,
+      `Engagement: ${automationOptions.engagement[engagement]}`,
+      `Timing: ${automationOptions.timing[timing]}`,
+      `Budget: ${automationOptions.budget[budget]}`,
+      '',
+      message,
+    ].join('\n');
+    return { ok: true, value: { name, email, company, message: details, intent, category } };
+  }
+
   return { ok: true, value: { name, email, company, message, intent } };
+}
+
+
+const automationOptions = {
+  work: [
+    'Client onboarding and handoffs',
+    'Documents and internal workflows',
+    'Client reporting',
+    'Existing AI system',
+    'Something else',
+  ],
+  engagement: {
+    ongoing: 'Ongoing engineering',
+    project: 'One scoped build',
+    exploring: 'Still exploring',
+  } as Record<string, string>,
+  timing: {
+    soon: 'Within 30 days',
+    later: 'In 1–3 months',
+    research: 'No date yet',
+  } as Record<string, string>,
+  budget: {
+    monthly: '$1,000+/month for ongoing support',
+    fixed: '$1,000+ for a one-time project',
+    below: 'Below $1,000',
+    unknown: 'Still deciding',
+  } as Record<string, string>,
+};
+
+function automationCategory(budget: string, engagement: string, timing: string): string {
+  if (budget === 'below') return 'Budget below target';
+  if (budget === 'monthly' && engagement === 'ongoing') {
+    return timing === 'soon' ? 'Retainer priority' : 'Retainer follow-up';
+  }
+  if (budget === 'fixed' && engagement === 'project') return 'Scoped project';
+  return 'Discovery';
 }

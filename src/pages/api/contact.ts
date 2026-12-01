@@ -31,7 +31,7 @@ function successResponse(request: Request): Response {
 }
 
 async function deliver(submission: ContactSubmission, env: Env): Promise<Response> {
-  const { name, email, company, message, intent } = submission;
+  const { name, email, company, message, intent, category } = submission;
 
   return fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -48,7 +48,7 @@ async function deliver(submission: ContactSubmission, env: Env): Promise<Respons
       from: 'idowuseyi.dev <noreply@idowuseyi.dev>',
       to: [env.CONTACT_TO_EMAIL],
       reply_to: email,
-      subject: `[${intent}] ${name}${company ? ` — ${company}` : ''}`,
+      subject: `[${category ? 'AI inquiry | ' + category : intent}] ${name}${company ? ` — ${company}` : ''}`,
       text: `${name} <${email}>${company ? `\nCompany: ${company}` : ''}\nIntent: ${intent}\n\n${message}`,
     }),
   });
